@@ -1,0 +1,1 @@
+# Aslanaliev52-Aslan28830-ITIS_1k_python_1s
