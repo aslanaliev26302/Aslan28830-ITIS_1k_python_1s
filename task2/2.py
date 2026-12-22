@@ -1,20 +1,25 @@
-numbers = [5, 10, 2, 8, 32]
+import random
 
-minimum = numbers[0]
-maximum = numbers[0]
-total = 0
 
-for number in numbers:
-    if number < minimum:
-        minimum = number
+def predict_fate(practice_score: int, semester_score: int) -> str:
+    if not 0 <= practice_score <= 50:
+        return "Ошибка: практика должна быть от 0 до 50!"
+    if not 0 <= semester_score <= 50:
+        return "Ошибка: семестр должен быть от 0 до 50!"
 
-    if number > maximum:
-        maximum = number
+    total = practice_score + semester_score
+    if total <= 55:
+        phrases = ["Допка ждёт тебя.", "Каникулы отменяются."]
+    elif total <= 71:
+        phrases = ["Тройбан, зато твой.", "Прошёл по краю, но прошёл."]
+    elif total <= 86:
+        phrases = ["Крепкая четвёрка!", "До отлично оставалось чуть-чуть."]
+    else:
+        phrases = ["Отлично! Легенда ИТИСа.", "Идеально! Ты вообще спал?"]
 
-    total = total + number
+    return random.choice(phrases)
 
-average = total / len(numbers)
 
-print("Минимум:", minimum)
-print("Максимум:", maximum)
-print("Среднее:", average)
+practice = int(input("Баллы за практику: "))
+semester = int(input("Баллы за семестр: "))
+print(predict_fate(practice, semester))
